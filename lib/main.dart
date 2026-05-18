@@ -8,7 +8,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Start.io SDK with your App ID
-  await StartApp.init(
+  await StartAppSDK.init(
     appId: "204886367",
     onSuccess: () => developer.log("Start.io SDK Initialization Complete"),
     onFailure: (error) => developer.log("Start.io SDK Initialization Failed: $error"),
