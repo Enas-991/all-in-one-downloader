@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:unity_ads_plugin/unity_ads_plugin.dart';
 import 'dart:io' show Platform;
+import 'dart:developer' as developer;
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,27 +25,27 @@ class _HomeScreenState extends State<HomeScreen> {
   void _loadAds() {
     UnityAds.load(
       placementId: _interstitialPlacementId,
-      onComplete: (placementId) => print('Load Complete: $placementId'),
-      onFailed: (placementId, error, message) => print('Load Failed: $placementId, $error, $message'),
+      onComplete: (placementId) => developer.log('Load Complete: $placementId'),
+      onFailed: (placementId, error, message) => developer.log('Load Failed: $placementId, $error, $message'),
     );
   }
 
   void _showInterstitialAd() {
     UnityAds.showVideoAd(
       placementId: _interstitialPlacementId,
-      onStart: (placementId) => print('Video Ad $placementId started'),
-      onClick: (placementId) => print('Video Ad $placementId click'),
-      onSkipped: (placementId) => print('Video Ad $placementId skipped'),
+      onStart: (placementId) => developer.log('Video Ad $placementId started'),
+      onClick: (placementId) => developer.log('Video Ad $placementId click'),
+      onSkipped: (placementId) => developer.log('Video Ad $placementId skipped'),
       onComplete: (placementId) {
-        print('Video Ad $placementId completed');
+        developer.log('Video Ad $placementId completed');
         _loadAds(); // Pre-load the next ad
       },
-      onFailed: (placementId, error, message) => print('Video Ad $placementId failed: $error $message'),
+      onFailed: (placementId, error, message) => developer.log('Video Ad $placementId failed: $error $message'),
     );
   }
 
   void _handleAnalyzeAndDownload() {
-    print("Analyze & Download button clicked");
+    developer.log("Analyze & Download button clicked");
     _showInterstitialAd();
   }
 
@@ -80,9 +81,9 @@ class _HomeScreenState extends State<HomeScreen> {
           // Unity Banner Ad at the bottom
           UnityBannerAd(
             placementId: _bannerPlacementId,
-            onLoad: (placementId) => print('Banner loaded: $placementId'),
-            onClick: (placementId) => print('Banner clicked: $placementId'),
-            onFailed: (placementId, error, message) => print('Banner failed: $placementId, $error, $message'),
+            onLoad: (placementId) => developer.log('Banner loaded: $placementId'),
+            onClick: (placementId) => developer.log('Banner clicked: $placementId'),
+            onFailed: (placementId, error, message) => developer.log('Banner failed: $placementId, $error, $message'),
           ),
         ],
       ),

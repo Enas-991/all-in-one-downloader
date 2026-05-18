@@ -3,6 +3,7 @@ import 'package:myapp/home_screen.dart';
 import 'package:myapp/theme.dart';
 import 'package:unity_ads_plugin/unity_ads_plugin.dart';
 import 'dart:io' show Platform;
+import 'dart:developer' as developer;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,10 +17,10 @@ void main() async {
   await UnityAds.init(
     gameId: gameId,
     onComplete: () {
-      print('Unity Ads Initialization Complete');
+      developer.log('Unity Ads Initialization Complete');
     },
     onFailed: (error, message) {
-      print('Unity Ads Initialization Failed: $error $message');
+      developer.log('Unity Ads Initialization Failed: $error $message');
     },
   );
 
