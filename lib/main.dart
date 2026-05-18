@@ -1,27 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/home_screen.dart';
 import 'package:myapp/theme.dart';
-import 'package:unity_ads_plugin/unity_ads_plugin.dart';
-import 'dart:io' show Platform;
+import 'package:startapp_sdk/startapp.dart';
 import 'dart:developer' as developer;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // **IMPORTANT: UNITY ADS INTEGRATION**
-  // 1. Replace "YOUR_ANDROID_GAME_ID" and "YOUR_IOS_GAME_ID" with your actual Unity Game IDs.
-  String gameId = Platform.isAndroid
-      ? '6117293'
-      : 'YOUR_IOS_GAME_ID';
-
-  await UnityAds.init(
-    gameId: gameId,
-    onComplete: () {
-      developer.log('Unity Ads Initialization Complete');
-    },
-    onFailed: (error, message) {
-      developer.log('Unity Ads Initialization Failed: $error $message');
-    },
+  // Initialize Start.io SDK with your App ID
+  await StartApp.init(
+    appId: "204886367",
+    onSuccess: () => developer.log("Start.io SDK Initialization Complete"),
+    onFailure: (error) => developer.log("Start.io SDK Initialization Failed: $error"),
   );
 
   runApp(const MyApp());

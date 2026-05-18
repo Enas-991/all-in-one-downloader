@@ -39,6 +39,7 @@ dependencies:
   provider: ^6.1.5+1
   google_fonts: ^8.1.0
   unity_ads_plugin: ^0.3.30
+  startapp_sdk: ^1.0.1
 
 dev_dependencies:
   flutter_test:
